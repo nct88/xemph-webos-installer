@@ -19,18 +19,17 @@ jobs:
         with:
           dotnet-version: 10.0.100
 
-      - name: Pin .NET 10 SDK & Install MAUI workloads (Xcode 26 compatible)
+      - name: Pin .NET 10 SDK & Install MAUI workloads (iOS 26.5)
         run: |
           printf '{"sdk":{"version":"10.0.100","rollForward":"latestPatch"}}\n' > global.json
           dotnet --version
-          dotnet workload install maui-ios maui-android --skip-manifest-update
+          dotnet workload install maui-ios maui-android --version 10.0.111.1
 
-      - name: Select full Xcode 26.6
+      - name: Select Xcode 26.5
         run: |
-          if [ -d "/Applications/Xcode_26.6.app" ]; then
-            sudo xcode-select -s "/Applications/Xcode_26.6.app"
-          fi
+          sudo xcode-select -s "/Applications/Xcode_26.5.app"
           xcodebuild -version
+          xcodebuild -showsdks
           xcrun --find actool
 
       - name: Build unsigned iOS IPA (im.xemph.webos)
