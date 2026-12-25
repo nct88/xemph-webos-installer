@@ -25,19 +25,13 @@ jobs:
           dotnet --version
           dotnet workload install maui-ios maui-android --skip-manifest-update
 
-      - name: Select matching Xcode
+      - name: Select full Xcode 26.6
         run: |
-          ls -d /Applications/Xcode*.app || true
-          PACK=$(ls -d "$DOTNET_ROOT"/packs/Microsoft.iOS.Sdk.net*_* | sort -V | tail -1)
-          XCODE_VERSION=${PACK##*_}
-          echo "Workload expects Xcode $XCODE_VERSION"
-          if [ -d "/Applications/Xcode_${XCODE_VERSION}.app" ]; then
-            sudo xcode-select -s "/Applications/Xcode_${XCODE_VERSION}.app"
-          else
-            LATEST_XCODE=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -n 1)
-            if [ -n "$LATEST_XCODE" ]; then sudo xcode-select -s "$LATEST_XCODE"; fi
+          if [ -d "/Applications/Xcode_26.6.app" ]; then
+            sudo xcode-select -s "/Applications/Xcode_26.6.app"
           fi
           xcodebuild -version
+          xcrun --find actool
 
       - name: Build unsigned iOS IPA (im.xemph.webos)
         run: |
