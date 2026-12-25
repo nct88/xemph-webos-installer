@@ -17,10 +17,13 @@ jobs:
       - name: Setup .NET 10
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: 10.0.100
 
-      - name: Install MAUI workloads
-        run: dotnet workload install maui-ios maui-android
+      - name: Pin .NET 10 SDK & Install MAUI workloads (Xcode 26 compatible)
+        run: |
+          printf '{"sdk":{"version":"10.0.100","rollForward":"latestPatch"}}\n' > global.json
+          dotnet --version
+          dotnet workload install maui-ios maui-android --skip-manifest-update
 
       - name: Select matching Xcode
         run: |
