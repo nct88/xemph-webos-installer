@@ -77,9 +77,9 @@
 			<Border Padding="16" StrokeThickness="1" Stroke="#44E50914" StrokeShape="RoundRectangle 16" BackgroundColor="#141923">
 				<VerticalStackLayout Spacing="10">
 					<Label Text="2. Cài đặt XemPhim lên TV LG" FontSize="15" FontAttributes="Bold" TextColor="#F5F7FA" />
-					<Label x:Name="PackageInfoLabel" Text="Đang kiểm tra phiên bản mới nhất trên R2..." FontSize="12" TextColor="#9AA4B5" />
+					<Label x:Name="PackageInfoLabel" Text="Đang kiểm tra phiên bản mới nhất..." FontSize="12" TextColor="#9AA4B5" />
 
-					<Button x:Name="InstallR2Button" Text="Cài XemPhim (tải trực tiếp từ R2)" Clicked="OnInstallR2Clicked"
+					<Button x:Name="InstallR2Button" Text="Cài XemPhim lên TV LG" Clicked="OnInstallR2Clicked"
 					        HeightRequest="48" CornerRadius="12" FontSize="15" FontAttributes="Bold"
 					        BackgroundColor="#E50914" TextColor="#FFFFFF" />
 
@@ -106,7 +106,7 @@
 				</VerticalStackLayout>
 			</Border>
 
-			<Label Text="im.xemph.webos · Nguồn gói chính thức: tv.xemph.im (Cloudflare R2)"
+			<Label Text="XemPhim webOS · xemph.im"
 			       FontSize="11" TextColor="#64748B" HorizontalTextAlignment="Center" />
 
 		</VerticalStackLayout>

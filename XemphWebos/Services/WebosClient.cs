@@ -354,7 +354,7 @@ public sealed class WebosClient
 
 	public async Task<byte[]> DownloadIpkFromR2Async(WebosCatalogInfo catalog, Action<string>? log = null, CancellationToken ct = default)
 	{
-		log?.Invoke($"Đang tải {catalog.FileName} (v{catalog.Version}) từ Cloudflare R2...");
+		log?.Invoke($"Đang tải gói {catalog.FileName} (v{catalog.Version})...");
 		var bytes = await Http.GetByteArrayAsync(catalog.DownloadUrl, ct);
 		if (bytes.Length < 1024)
 			throw new InvalidOperationException("Tệp .ipk tải về quá nhỏ hoặc không hợp lệ.");

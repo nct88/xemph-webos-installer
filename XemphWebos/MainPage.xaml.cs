@@ -37,7 +37,7 @@ public partial class MainPage : ContentPage
 		}
 		catch (Exception ex)
 		{
-			PackageInfoLabel.Text = $"Không tải được catalog R2: {ex.Message}";
+			PackageInfoLabel.Text = $"Không kiểm tra được phiên bản mới: {ex.Message}";
 		}
 	}
 
