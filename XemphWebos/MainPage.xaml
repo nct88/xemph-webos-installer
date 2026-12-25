@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="XemphWebos.MainPage"
+             Title="XemPhim webOS"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#0B0E14">
+
+	<ScrollView>
+		<VerticalStackLayout Padding="18,44,18,28" Spacing="14" MaximumWidthRequest="560">
+
+			<!-- Brand Header -->
+			<Grid ColumnDefinitions="52,*,Auto" ColumnSpacing="12">
+				<Border Grid.Column="0" WidthRequest="52" HeightRequest="52" StrokeThickness="1" Stroke="#263042"
+				        StrokeShape="RoundRectangle 14" BackgroundColor="#000000">
+					<Image Source="xemph_logo.png" Aspect="AspectFit" WidthRequest="44" HeightRequest="44"
+					       HorizontalOptions="Center" VerticalOptions="Center" />
+				</Border>
+				<VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+					<Label Text="XemPhim webOS" FontSize="20" FontAttributes="Bold" TextColor="#F5F7FA" />
+					<Label Text="Cài trực tiếp ứng dụng lên TV LG từ điện thoại" FontSize="12" TextColor="#9AA4B5" />
+				</VerticalStackLayout>
+				<Border Grid.Column="2" Padding="8,4" StrokeThickness="1" Stroke="#33E50914"
+				        StrokeShape="RoundRectangle 8" BackgroundColor="#1AE50914" VerticalOptions="Center">
+					<Label x:Name="AppVersionBadge" Text="v1.0.0" FontSize="11" FontAttributes="Bold" TextColor="#FF5A65" />
+				</Border>
+			</Grid>
+
+			<!-- Step 1: Connect TV LG -->
+			<Border Padding="16" StrokeThickness="1" Stroke="#263042" StrokeShape="RoundRectangle 16" BackgroundColor="#141923">
+				<VerticalStackLayout Spacing="10">
+					<Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+						<Label Text="1. Kết nối TV LG (Developer Mode)" FontSize="15" FontAttributes="Bold" TextColor="#F5F7FA" VerticalOptions="Center" />
+						<Button x:Name="ScanButton" Text="Quét TV" Clicked="OnScanClicked"
+						        HeightRequest="34" Padding="12,0" CornerRadius="10" FontSize="12" FontAttributes="Bold"
+						        BackgroundColor="#1E293B" TextColor="#7DD3FC" />
+					</Grid>
+
+					<Label Text="Mở app Developer Mode trên TV LG → bật Dev Mode Status (khởi động lại TV) → bật Key Server, rồi nhập IP và Passphrase 6 ký tự bên dưới."
+					       FontSize="12" TextColor="#9AA4B5" LineBreakMode="WordWrap" />
+
+					<!-- Discovered TVs container -->
+					<VerticalStackLayout x:Name="DiscoveredTvsLayout" Spacing="6" IsVisible="False" />
+
+					<Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+						<VerticalStackLayout Grid.Column="0" Spacing="4">
+							<Label Text="Địa chỉ IP TV" FontSize="12" FontAttributes="Bold" TextColor="#CBD5E1" />
+							<Border Padding="10,2" StrokeThickness="1" Stroke="#2D3A4F" StrokeShape="RoundRectangle 10" BackgroundColor="#0D121B">
+								<Entry x:Name="TvIpEntry" Placeholder="192.168.1.100" PlaceholderColor="#64748B"
+								       TextColor="#F8FAFC" Keyboard="Url" BackgroundColor="Transparent" />
+							</Border>
+						</VerticalStackLayout>
+						<VerticalStackLayout Grid.Column="1" Spacing="4">
+							<Label Text="Passphrase (6 ký tự)" FontSize="12" FontAttributes="Bold" TextColor="#CBD5E1" />
+							<Border Padding="10,2" StrokeThickness="1" Stroke="#2D3A4F" StrokeShape="RoundRectangle 10" BackgroundColor="#0D121B">
+								<Entry x:Name="PassphraseEntry" Placeholder="VD: 8BA6E0" PlaceholderColor="#64748B"
+								       TextColor="#F8FAFC" MaxLength="16" BackgroundColor="Transparent"
+								       TextChanged="OnPassphraseTextChanged" />
+							</Border>
+						</VerticalStackLayout>
+					</Grid>
+
+					<Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+						<Button x:Name="TestButton" Grid.Column="0" Text="Kiểm tra kết nối" Clicked="OnTestConnectionClicked"
+						        HeightRequest="42" CornerRadius="11" FontSize="13" FontAttributes="Bold"
+						        BackgroundColor="#1E293B" TextColor="#F8FAFC" />
+						<Button x:Name="ExtendButton" Grid.Column="1" Text="Gia hạn Dev Mode" Clicked="OnExtendDevModeClicked"
+						        HeightRequest="42" CornerRadius="11" FontSize="13" FontAttributes="Bold"
+						        BackgroundColor="#1E293B" TextColor="#86EFAC" />
+					</Grid>
+
+					<Label x:Name="ConnectionStatusLabel" Text="Chưa kiểm tra kết nối TV." FontSize="12" TextColor="#9AA4B5" />
+				</VerticalStackLayout>
+			</Border>
+
+			<!-- Step 2: 1-Tap Install from R2 -->
+			<Border Padding="16" StrokeThickness="1" Stroke="#44E50914" StrokeShape="RoundRectangle 16" BackgroundColor="#141923">
+				<VerticalStackLayout Spacing="10">
+					<Label Text="2. Cài đặt XemPhim lên TV LG" FontSize="15" FontAttributes="Bold" TextColor="#F5F7FA" />
+					<Label x:Name="PackageInfoLabel" Text="Đang kiểm tra phiên bản mới nhất trên R2..." FontSize="12" TextColor="#9AA4B5" />
+
+					<Button x:Name="InstallR2Button" Text="Cài XemPhim (tải trực tiếp từ R2)" Clicked="OnInstallR2Clicked"
+					        HeightRequest="48" CornerRadius="12" FontSize="15" FontAttributes="Bold"
+					        BackgroundColor="#E50914" TextColor="#FFFFFF" />
+
+					<Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+						<Button x:Name="InstallFileButton" Grid.Column="0" Text="Chọn tệp .ipk từ máy" Clicked="OnInstallLocalIpkClicked"
+						        HeightRequest="40" CornerRadius="10" FontSize="12" FontAttributes="Bold"
+						        BackgroundColor="#1E293B" TextColor="#E2E8F0" />
+						<Button x:Name="LaunchTvButton" Grid.Column="1" Text="Mở XemPhim trên TV" Clicked="OnLaunchTvClicked"
+						        HeightRequest="40" CornerRadius="10" FontSize="12" FontAttributes="Bold"
+						        BackgroundColor="#1E293B" TextColor="#7DD3FC" />
+					</Grid>
+				</VerticalStackLayout>
+			</Border>
+
+			<!-- Live Log -->
+			<Border Padding="14" StrokeThickness="1" Stroke="#263042" StrokeShape="RoundRectangle 14" BackgroundColor="#0F141D">
+				<VerticalStackLayout Spacing="6">
+					<Grid ColumnDefinitions="*,Auto">
+						<Label Text="Nhật ký thao tác" FontSize="13" FontAttributes="Bold" TextColor="#CBD5E1" VerticalOptions="Center" />
+						<ActivityIndicator x:Name="BusyIndicator" IsRunning="False" IsVisible="False" Color="#E50914" WidthRequest="20" HeightRequest="20" />
+					</Grid>
+					<Label x:Name="LogLabel" Text="Sẵn sàng. Hãy đảm bảo điện thoại và TV LG đang dùng chung Wi-Fi."
+					       FontSize="12" TextColor="#94A3B8" LineBreakMode="WordWrap" />
+				</VerticalStackLayout>
+			</Border>
+
+			<Label Text="im.xemph.webos · Nguồn gói chính thức: tv.xemph.im (Cloudflare R2)"
+			       FontSize="11" TextColor="#64748B" HorizontalTextAlignment="Center" />
+
+		</VerticalStackLayout>
+	</ScrollView>
+
+</ContentPage>

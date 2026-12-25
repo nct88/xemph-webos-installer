@@ -1,0 +1,69 @@
+name: Build XemPhim webOS (iOS IPA)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: write
+
+jobs:
+  build-ios-ipa:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Install MAUI workloads
+        run: dotnet workload install maui-ios maui-android
+
+      - name: Select latest Xcode
+        run: |
+          LATEST_XCODE=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -n 1)
+          if [ -n "$LATEST_XCODE" ]; then
+            sudo xcode-select -s "$LATEST_XCODE"
+          fi
+          xcodebuild -version
+
+      - name: Build unsigned iOS IPA (im.xemph.webos)
+        run: |
+          set -euo pipefail
+          dotnet publish XemphWebos/XemphWebos.csproj \
+            -c Release -f net10.0-ios \
+            -p:RuntimeIdentifier=ios-arm64 \
+            -p:EnableCodeSigning=false \
+            -p:BuildIpa=true \
+            -p:ApplicationDisplayVersion=1.0.0 \
+            -p:ApplicationVersion=1 \
+            -o publish/ios
+
+          IPA=$(find publish/ios XemphWebos/bin -name '*.ipa' 2>/dev/null | head -n1)
+          if [ -z "$IPA" ]; then
+            APP=$(find publish/ios XemphWebos/bin -name '*.app' -type d 2>/dev/null | head -n1)
+            if [ -n "$APP" ]; then
+              mkdir -p publish/ipa_stage/Payload
+              cp -R "$APP" publish/ipa_stage/Payload/
+              (cd publish/ipa_stage && zip -qr ../xemph-webos-1.0.0-ios-unsigned.ipa Payload)
+              IPA="publish/xemph-webos-1.0.0-ios-unsigned.ipa"
+            else
+              echo "No IPA or .app found"
+              find publish/ios XemphWebos/bin -maxdepth 4
+              exit 1
+            fi
+          fi
+          mkdir -p artifacts
+          cp "$IPA" artifacts/xemph-webos-1.0.0-ios-unsigned.ipa
+          ls -lh artifacts/xemph-webos-1.0.0-ios-unsigned.ipa
+          shasum -a 256 artifacts/xemph-webos-1.0.0-ios-unsigned.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: xemph-webos-ios-ipa
+          path: artifacts/xemph-webos-1.0.0-ios-unsigned.ipa
+          retention-days: 30
